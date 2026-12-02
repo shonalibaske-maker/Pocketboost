@@ -58,6 +58,7 @@
   </style>
 </head>
 <body>
+
 <header>
   <div class="wrap">
     <div class="top"><div class="brand">✦ PocketBoost</div><div class="tag">Simple tools. Smarter business.</div></div>
@@ -643,6 +644,51 @@ Shop Now 💡
   
 </section>
 
-  
+ <script>
+  async function pocketBoostSignUp() {
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+    const message = document.getElementById("authMessage");
+
+    if (!email || !password) {
+      message.textContent = "Please enter your email and password.";
+      return;
+    }
+
+    message.textContent = "Creating your account...";
+
+    const { data, error } = await window.pocketBoostSupabase.auth.signUp({
+      email,
+      password
+    });
+
+    message.textContent = error
+      ? error.message
+      : "Account created! Check your email to confirm your account.";
+  }
+
+  async function pocketBoostSignIn() {
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+    const message = document.getElementById("authMessage");
+
+    if (!email || !password) {
+      message.textContent = "Please enter your email and password.";
+      return;
+    }
+
+    message.textContent = "Signing in...";
+
+    const { data, error } =
+      await window.pocketBoostSupabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    message.textContent = error
+      ? error.message
+      : "You're signed in! 💜";
+  }
+</script> 
 </body>
 </html>
