@@ -57,7 +57,15 @@
     .small{font-size:12px;color:var(--muted)}
   </style>
 </head>
-<body>
+<body> <section id="account" style="max-width:420px;margin:30px auto;padding:20px;background:#fff8f5;border-radius:16px;">
+  <h2>PocketBoost Account</h2>
+  <p>Create an account or sign in to access Premium.</p>
+  <input id="authEmail" type="email" placeholder="Your email address" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+  <input id="authPassword" type="password" placeholder="Create a password" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+  <button type="button" onclick="pocketBoostSignUp()">Create Account</button>
+  <button type="button" onclick="pocketBoostSignIn()">Sign In</button>
+  <p id="authMessage"></p>
+</section>
 
 <header>
   <div class="wrap">
