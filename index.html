@@ -13,9 +13,7 @@ window.pocketBoostSupabase = window.supabase.createClient(
       autoRefreshToken: true,
       persistSession: true,
       detectSessionInUrl: true,
-      flowType: "implicit"
     }
-  }
 );
 </script>
     {
@@ -758,6 +756,52 @@ window.pocketBoostSupabase.auth.onAuthStateChange((event, session) => {
     message.textContent = "Recovery link verified! Enter your new password and click Save New Password. 💜";
   }
 });
+async function pocketBoostSubscribe() {
+  const message = document.getElementById("authMessage");
+
+  const { data: sessionData, error: sessionError } =
+    await window.pocketBoostSupabase.auth.getSession();
+
+  const session = sessionData?.session;
+
+  if (sessionError || !session) {
+    message.textContent = "Please sign in before subscribing.";
+    return;
+  }
+
+  message.textContent = "Preparing your secure checkout...";
+
+  try {
+    const response = await fetch(
+      "https://wtnhlxhxivqhpqeuwscn.supabase.co/functions/v1/create-subscription",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": "sb_publishable_BGDQXghIdfIu_fjwVmSxaA_Ny9l_vww",
+          "Authorization": "Bearer " + session.access_token
+        },
+        body: JSON.stringify({})
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.details || result.error || "Checkout failed.");
+    }
+
+    if (!result.checkout_url) {
+      throw new Error("Checkout link was not returned.");
+    }
+
+    window.location.href = result.checkout_url;
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
 </script> 
 </body>
 </html>
