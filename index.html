@@ -15,13 +15,20 @@ window.pocketBoostSupabase = window.supabase.createClient(
       detectSessionInUrl: true,
     }
 );
+<script>
+window.pocketBoostSupabase = window.supabase.createClient(
+  "https://wtnhlxhxivqhpqeuwscn.supabase.co",
+  "YOUR_EXISTING_PUBLISHABLE_KEY",
+  {
+    auth: {
+      autoRefreshToken: true,
+      persistSession: true,
+      detectSessionInUrl: true,
+      flowType: "implicit"
+    }
+  }
+);
 </script>
-    {
-      auth: {
-        autoRefreshToken: true,
-        persistSession: true,
-        detectSessionInUrl: true,
-        flowType: "implicit"
       
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
