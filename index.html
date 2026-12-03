@@ -64,6 +64,7 @@
   <input id="authPassword" type="password" placeholder="Create a password" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
   <button type="button" onclick="pocketBoostSignUp()">Create Account</button>
   <button type="button" onclick="pocketBoostSignIn()">Sign In</button>
+  <button type="button" onclick="pocketBoostResetPassword()">Forgot Password?</button>
   <p id="authMessage"></p>
 </section>
 
@@ -697,6 +698,25 @@ Shop Now 💡
       ? error.message
       : "You're signed in! 💜";
   }
+   async function pocketBoostResetPassword() {
+  const email = document.getElementById("authEmail").value.trim();
+  const message = document.getElementById("authMessage");
+
+  if (!email) {
+    message.textContent = "Please enter your email address first.";
+    return;
+  }
+
+  message.textContent = "Sending password reset email...";
+
+  const { error } = await window.pocketBoostSupabase.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://shonalibaske-maker.github.io/Pocketboost/"
+  });
+
+  message.textContent = error
+    ? error.message
+    : "Password reset email requested. Check your inbox and spam folder.";
+}
 </script> 
 </body>
 </html>
