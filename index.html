@@ -751,6 +751,13 @@ async function pocketBoostUpdatePassword() {
     ? error.message
     : "Password updated successfully! You can now sign in. 💜";
 }
+window.pocketBoostSupabase.auth.onAuthStateChange((event, session) => {
+  const message = document.getElementById("authMessage");
+
+  if (event === "PASSWORD_RECOVERY") {
+    message.textContent = "Recovery link verified! Enter your new password and click Save New Password. 💜";
+  }
+});
 </script> 
 </body>
 </html>
