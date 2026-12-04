@@ -5,14 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+<script>
 window.pocketBoostSupabase = window.supabase.createClient(
   "https://wtnhlxhxivqhpqeuwscn.supabase.co",
-  "sb_publishable_BGDQXghIdfIu_fjwVmSxaA_Ny9l_vww",
+  "YOUR_EXISTING_PUBLISHABLE_KEY",
   {
     auth: {
       autoRefreshToken: true,
       persistSession: true,
       detectSessionInUrl: true,
+      flowType: "implicit"
+    }
+  }
+);
+</script>
     }
 );
 <script>
