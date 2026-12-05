@@ -693,11 +693,10 @@ Shop Now 💡
     }
 
     message.textContent = "Creating your account...";
-
-    const { data, error } = await window.pocketBoostSupabase.auth.signUp({
-      email,
-      password
-    });
+const { data, error } = await window.pocketBoostSupabase.auth.signUp({
+  email,
+  password
+});
 
     message.textContent = error
       ? error.message
