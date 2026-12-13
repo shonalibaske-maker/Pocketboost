@@ -231,7 +231,7 @@ const premiumPacks = [
 function showPremiumPack(){
  const selected=$('premiumCategory').value;
  const visible=premiumPacks.filter(p=>selected==='all'||p.cat===selected||p.cat==='general');
- $('premiumGrid').innerHTML=visible.map((p,i)=>`<article class="premium-card"><h3>${p.name}</h3><p>${p.desc}</p><div class="premium-sample">${p.sample}</div><button class="secondary" type="button" onclick="copyPremium(${premiumPacks.indexOf(p)})">Copy free preview</button><span class="locked-note">Full pack: coming soon · no payment enabled</span></article>`).join('');
+ $('premiumGrid').innerHTML=visible.map((p,i)=>`<article class="premium-card"><h3>${p.name}</h3><p>${p.desc}</p><div class="premium-sample">${p.sample}</div><button class="secondary" type="button" onclick="copyPremium(${premiumPacks.indexOf(p)})">Copy free preview</button><span class="locked-note">Unlock the full pack with a PocketBoost Premium subscription.</span>;
 }
 async function copyPremium(i){
  const text=premiumPacks[i].sample;
