@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    window.pocketBoostSupabase = window.supabase.createClient(
+      "https://wtnhlxhxivqhpqeuwscn.supabase.co",
+      "sb_publishable_BGDQXghIdfIu_fjwVmSxaA_Ny9l_vww",
+      {
+        auth: {
+          autoRefreshToken: true,
+          persistSession: true,
+          detectSessionInUrl: true,
+          flowType: "implicit"
+        }
+      }
+    );
+  </script>
+
+  <meta name="theme-color" content="#6d4aff">
+  <meta name="description" content="Simple free marketing tools for small businesses and creators.">
+  <title>PocketBoost — Simple business tools</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{--ink:#211d35;--muted:#6d6880;--purple:#6d4aff;--pale:#f4f1ff;--line:#e9e5f2;--bg:#fbfaff}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    header{background:linear-gradient(135deg,#6d4aff,#9a73ff);color:white;padding:28px 18px 34px}
+    .wrap{max-width:900px;margin:auto;padding:0 16px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .brand{font-weight:800;letter-spacing:.2px;font-size:20px}.tag{font-size:13px;opacity:.9}
+    h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:28px 0 10px}
+    header p{margin:0;max-width:570px;opacity:.94}
+    main{padding:22px 0 48px}.notice{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;color:var(--muted);font-size:14px;margin-bottom:18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+    .card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 18px #38236b0a}
+    .card h2{font-size:18px;margin:0 0 5px}.desc{color:var(--muted);font-size:13px;margin:0 0 14px}
+    label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}
+    input,select,textarea{width:100%;border:1px solid #dcd6e9;border-radius:10px;padding:11px 12px;font:inherit;background:white;color:var(--ink)}
+    textarea{min-height:92px;resize:vertical}
+    button{border:0;border-radius:11px;background:var(--purple);color:white;font-weight:700;padding:11px 15px;cursor:pointer;margin-top:12px}
+    button.secondary{background:var(--pale);color:var(--purple);border:1px solid #e1d9ff}
+    .result{background:#f8f6ff;border:1px dashed #cfc3ff;border-radius:11px;padding:12px;margin-top:12px;min-height:46px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{margin-top:8px}
+
+    .premium-section{margin-top:34px;padding:22px;background:linear-gradient(145deg,#f5f1ff,#fff);border:1px solid #e5dcff;border-radius:22px}
+    .premium-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .premium-heading h2{margin:0 0 4px;font-size:clamp(22px,4vw,30px)}
+    .eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:800;color:var(--purple);margin:0 0 6px}
+    .premium-intro{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--muted);margin:14px 0}
+    .premium-controls{max-width:330px;margin-bottom:15px}
+    .premium-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .premium-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;display:flex;flex-direction:column;gap:8px}
+    .premium-card h3{font-size:16px;margin:0}.premium-card p{font-size:13px;color:var(--muted);margin:0}
+    .premium-sample{background:#faf8ff;border:1px dashed #d8ceff;border-radius:10px;padding:11px;font-size:13px;white-space:pre-wrap;flex:1}
+    .premium-card button{align-self:flex-start;margin-top:2px}
+    .premium-card .locked-note{font-size:11px;color:#766e8d}
+
+    footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+    .small{font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body> <section id="account" style="max-width:420px;margin:30px auto;padding:20px;background:#fff8f5;border-radius:16px;">
+  <h2>PocketBoost Account</h2>
+  <p>Create an account or sign in to access Premium.</p>
+  <input id="authEmail" type="email" placeholder="Your email address" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+  <input id="authPassword" type="password" placeholder="Create a password" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+  <button type="button" onclick="pocketBoostUpdatePassword()">Save New Password</button>
+  <button type="button" onclick="pocketBoostSignUp()">Create Account</button>
+  <button type="button" onclick="pocketBoostSignIn()">Sign In</button>
+  <button type="button" onclick="pocketBoostResetPassword()">Forgot Password?</button>
+  <p id="authMessage"></p>
+  <button type="button" onclick="pocketBoostSubscribe()">
+  Subscribe to PocketBoost Premium — ₹149/month
+</button>
+</section>
+
+<header>
+  <div class="wrap">
+    <div class="top"><div class="brand">✦ PocketBoost</div><div class="tag">Simple tools. Smarter business.</div></div>
+    <h1>Make your next business move easier.</h1>
+    <p>Free, practical marketing and money tools for small businesses, creators and side hustlers.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2>✍️ Caption starter</h2><p class="desc">Create a simple promotional caption.</p>
+      <label for="product">What are you promoting?</label><input id="product" placeholder="e.g. handmade candles">
+      <label for="audience">Who is it for?</label><input id="audience" placeholder="e.g. home decor lovers">
+      <label for="tone">Choose a tone</label><select id="tone"><option>Friendly</option><option>Premium</option><option>Fun</option><option>Urgent</option></select>
+      <button onclick="makeCaption()">Generate caption</button><div id="captionOut" class="result" aria-live="polite">Your caption will appear here.</div>
+      <div class="actions"><button class="secondary" onclick="copyResult('captionOut')">Copy caption</button></div>
+    </section>
+    <section class="card">
+      <h2># Hashtag ideas</h2><p class="desc">Get starter hashtags for your business category.</p>
+      <label for="category">Business category</label><select id="category"><option value="food">Food</option><option value="fashion">Fashion</option><option value="beauty">Beauty</option><option value="fitness">Fitness</option><option value="home">Home decor</option><option value="general">Other small business</option></select>
+      <button onclick="makeTags()">Suggest hashtags</button><div id="tagsOut" class="result" aria-live="polite">Your hashtag ideas will appear here.</div>
+      <div class="actions"><button class="secondary" onclick="copyResult('tagsOut')">Copy hashtags</button></div>
+    </section>
+    <section class="card">
+      <h2>％ Discount calculator</h2><p class="desc">Find the sale price after a discount.</p>
+      <label for="price">Original price (₹)</label><input id="price" type="number" min="0" step="0.01" placeholder="1000">
+      <label for="discount">Discount (%)</label><input id="discount" type="number" min="0" max="100" step="0.1" placeholder="20">
+      <button onclick="discountCalc()">Calculate sale price</button><div id="discountOut" class="result" aria-live="polite">Your result will appear here.</div>
+    </section>
+    <section class="card">
+      <h2>₹ Profit calculator</h2><p class="desc">Estimate profit and profit margin per item.</p>
+      <label for="cost">Your total cost per item (₹)</label><input id="cost" type="number" min="0" step="0.01" placeholder="250">
+      <label for="selling">Selling price (₹)</label><input id="selling" type="number" min="0" step="0.01" placeholder="400">
+      <button onclick="profitCalc()">Calculate profit</button><div id="profitOut" class="result" aria-live="polite">Your result will appear here.</div>
+    </section>
+    <section class="card">
+      <h2>💬 WhatsApp promo writer</h2><p class="desc">Draft a short offer message to edit and send.</p>
+      <label for="offer">What is the offer?</label><input id="offer" placeholder="e.g. 15% off this weekend">
+      <label for="business">Business name</label><input id="business" placeholder="e.g. Mira Boutique">
+      <label for="contact">Call to action</label><input id="contact" placeholder="e.g. Reply YES to order">
+      <button onclick="makeMessage()">Write message</button><div id="messageOut" class="result" aria-live="polite">Your message will appear here.</div>
+      <div class="actions"><button class="secondary" onclick="copyResult('messageOut')">Copy message</button></div>
+    </section>
+  </div>
+
+  <section class="premium-section" id="premium">
+    <div class="premium-heading">
+      <div>
+        <p class="eyebrow">POCKETBOOST PLUS</p>
+        <h2>Premium content library</h2>
+        <p class="desc">Ready-to-customise ideas for your next post, offer or launch.</p>
+      </div>
+      <span class="coming-soon">POCKETBOOST PREMIUM</span>
+    </div>
+    <div class="premium-intro">
+      <strong>Explore PocketBoost Premium.</strong> Preview our caption collections and unlock the full library with a Premium subscription.
+    </div>
+    <div class="premium-controls">
+      <label for="premiumCategory">Choose a business type</label>
+      <select id="premiumCategory" onchange="showPremiumPack()">
+        <option value="all">All business types</option>
+        <option value="beauty">Beauty & wellness</option>
+        <option value="food">Food & cafés</option>
+        <option value="fashion">Fashion & boutiques</option>
+        <option value="general">Any small business</option>
+      </select>
+    </div>
+    <div class="premium-grid" id="premiumGrid" aria-live="polite"></div>
+  </section>
+
+
+  <section class="premium-section" id="captionVault">
+    <div class="premium-heading">
+      <div><p class="eyebrow">100+ READY-TO-EDIT IDEAS</p><h2>Caption Vault</h2><p class="desc">Browse captions by business type and copy the ones you like.</p></div>
+      <span class="coming-soon">PREVIEW LIBRARY</span>
+    </div>
+    <div class="premium-controls">
+      <label for="captionCategory">Choose a caption collection</label>
+      <select id="captionCategory" onchange="showCaptionVault()">
+        <option value="beauty">Beauty & wellness · 25 captions</option>
+        <option value="food">Food & cafés · 25 captions</option>
+        <option value="fashion">Fashion & boutiques · 25 captions</option>
+        <option value="general">Any small business · 25 captions</option>
+      </select>
+    </div>
+    <p class="small" id="captionCount" aria-live="polite">25 captions in this collection.</p>
+    <div class="premium-grid" id="captionVaultGrid" aria-live="polite"></div>
+  </section>
+
+  <p class="small" style="margin-top:18px">PocketBoost provides general planning tools, not accounting, tax or financial advice. Check your numbers before making business decisions.</p>
+</main>
+<footer>© <span id="year"></span> PocketBoost · Simple tools. Smarter business.</footer>
+<script>
+const $ = id => document.getElementById(id);
+const money = n => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);
+function makeCaption(){
+  const p=$('product').value.trim()||'our latest product', a=$('audience').value.trim()||'you', t=$('tone').value;
+  const starts={Friendly:'A little something to brighten your day!',Premium:'Thoughtfully made, beautifully presented.',Fun:'Your next favourite is calling!',Urgent:'A special offer you won’t want to miss!'};
+  $('captionOut').textContent=`${starts[t]} Meet ${p} — made with ${a} in mind. Discover it today and tell us what you think! ✨`;
+}
+const tags={food:'#FoodLovers #FoodieFinds #LocalEats #FreshAndTasty #SmallFoodBusiness',fashion:'#StyleInspiration #FashionFinds #OOTD #EverydayStyle #BoutiqueLove',beauty:'#BeautyRoutine #GlowUp #SelfCare #BeautyLovers #BeautyBusiness',fitness:'#FitnessJourney #HealthyHabits #WorkoutMotivation #ActiveLifestyle #FitnessCommunity',home:'#HomeDecorIdeas #InteriorInspiration #CozyHome #DecorLovers #SmallBusiness',general:'#ShopSmall #SupportLocal #SmallBusinessLove #MadeWithCare #DiscoverMore'};
+function makeTags(){$('tagsOut').textContent=tags[$('category').value];}
+function number(id){return Number($(id).value);}
+function discountCalc(){
+ const p=number('price'),d=number('discount');
+ if($('price').value===''||$('discount').value===''||p<0||d<0||d>100){$('discountOut').textContent='Enter a price of 0 or more and a discount between 0 and 100.';return;}
+ $('discountOut').textContent=`You save ${money(p*d/100)}.\nSale price: ${money(p*(1-d/100))}`;
+}
+function profitCalc(){
+ const c=number('cost'),s=number('selling');
+ if($('cost').value===''||$('selling').value===''||c<0||s<0){$('profitOut').textContent='Enter valid non-negative cost and selling price values.';return;}
+ const p=s-c, m=s===0?0:p/s*100;
+ $('profitOut').textContent=`Profit per item: ${money(p)}\nProfit margin: ${m.toFixed(1)}%`;
+}
+function makeMessage(){
+ const o=$('offer').value.trim()||'a special offer', b=$('business').value.trim()||'Our store', c=$('contact').value.trim()||'Message us to know more';
+ $('messageOut').textContent=`Hello! 👋\n${b} has ${o} for you.\nDon’t miss out — we’d love to help you!\n${c}`;
+}
+async function copyResult(id){
+ const text=$(id).textContent;
+ try{await navigator.clipboard.writeText(text);alert('Copied!');}
+ catch(e){alert('Copy is unavailable in this browser. Please select and copy the text.');}
+}
+
+const premiumPacks = [
+ {cat:'beauty',name:'Beauty & wellness captions',desc:'Soft, confident copy for services and self-care products.',sample:'Your little reminder to make time for you. ✨ Discover a feel-good favourite, thoughtfully chosen with your routine in mind.'},
+ {cat:'food',name:'Food & café captions',desc:'Tempting words for menus, treats and local cafés.',sample:'Good food, lovely moments. 🍰 Your next delicious stop is waiting — bring a friend and make it a date!'},
+ {cat:'fashion',name:'Fashion & boutique captions',desc:'Style-led ideas for new arrivals and outfit drops.',sample:'A fresh look for your everyday story. Find the piece that feels like you and make it yours. 🤍'},
+ {cat:'general',name:'Product launch mini-pack',desc:'A simple launch announcement for almost any small business.',sample:'It’s finally here! We’re excited to introduce something special. Take a first look, tell us what you think and message us with any questions.'},
+ {cat:'general',name:'Weekend offer messages',desc:'Friendly promotional copy for a limited-time offer.',sample:'A little weekend treat from us to you! Enjoy our special offer while it lasts. Send us a message to know more.'},
+ {cat:'general',name:'Customer thank-you notes',desc:'Warm follow-ups that help customers feel appreciated.',sample:'Thank you for choosing our small business. Your support means so much to us — we hope you love your purchase! 💜'}
+];
+function showPremiumPack(){
+ const selected=$('premiumCategory').value;
+ const visible=premiumPacks.filter(p=>selected==='all'||p.cat===selected||p.cat==='general');
+ $('premiumGrid').innerHTML=visible.map(p=>`<article class="premium-card"><h3>${p.name}</h3><p>${p.desc}</p><div class="premium-sample">${p.sample}</div><button class="secondary" type="button" onclick="copyPremium(${premiumPacks.indexOf(p)})">Copy free preview</button><span class="locked-note">Unlock the full pack with a PocketBoost Premium subscription.</span></article>`).join('');
+}
+async function copyPremium(i){
+ const text=premiumPacks[i].sample;
+ try{await navigator.clipboard.writeText(text);alert('Preview copied!');}
+ catch(e){alert('Copy is unavailable here. Please select and copy the preview.');}
+}
+
+
+const captionVault = {
+beauty: [
+`A little time for yourself can change the whole day. Make room for a feel-good moment. ✨`,
+`Your glow, your pace, your kind of self-care. We’re here to make your routine feel special.`,
+`Small rituals. Lovely results. Discover a little something to brighten your self-care routine.`,
+`Because taking care of you is always worth it. Save this as your reminder to slow down. 💗`,
+`Fresh appointment slots are open! Message us and let’s plan a little time just for you.`,
+`A calm moment, a fresh feeling, and a little extra confidence. That’s the kind of reset we love.`,
+`Your next self-care favourite might be right here. Explore the collection and find your match.`,
+`A little care goes a long way. Thank you for letting us be part of your routine.`,
+`Feeling good starts with making time for yourself. Consider this your sign to book that visit.`,
+`Soft moments and thoughtful care — because you deserve both. Bookings are now open.`,
+`A fresh week is a lovely reason to refresh your routine. What are you treating yourself to?`,
+`Your beauty routine should feel like you. Choose what makes you feel comfortable and confident.`,
+`A little behind-the-scenes look at the care we put into every detail. Thank you for being here!`,
+`Need a moment to reset? We’d love to welcome you. Send us a message for available times.`,
+`Confidence looks different on everyone. We’re here to help you celebrate your own version.`,
+`Your kind words make our day. Thank you for supporting our small beauty business.`,
+`Thoughtful details, a welcoming space, and care that puts you first. That’s our promise.`,
+`Make your next appointment something to look forward to. Get in touch and reserve your spot.`,
+`A fresh little pick-me-up for your week. Explore our services and find what feels right for you.`,
+`Self-care isn’t selfish. It’s a lovely way to pause, recharge, and show yourself some kindness.`,
+`We love helping you feel your best, one visit at a time. Thanks for choosing us.`,
+`Your next feel-good moment is just a message away. Ask us about this week’s availability.`,
+`A simple routine, a little consistency, and care that feels good. Start where you are.`,
+`Today’s reminder: you don’t need a special occasion to do something kind for yourself.`,
+`A big thank-you to everyone who books, shares, recommends, and supports our little business. 💕`,
+`A little pause, a deep breath, and care that feels like you. Make today your reset.`,
+`We believe the best beauty routine is one that makes you feel comfortable in your own skin.`,
+`Your next appointment can be the best part of your week. Reach out to reserve a time.`,
+`Behind every detail is a team that cares. Thanks for trusting us with your self-care moments.`,
+`Choose a moment for yourself today. You deserve care that feels thoughtful and unhurried.`
+],
+food: [
+`Good food has a way of making an ordinary day feel special. What are you craving today? 🍴`,
+`Freshly made and ready to make your day a little tastier. Drop by and say hello!`,
+`Your next delicious moment is waiting. Bring a friend and make it a food date.`,
+`A little treat can turn the whole day around. What would you choose from our menu?`,
+`Made with care and served with a smile. Thank you for making us part of your day.`,
+`If you needed a sign to order something delicious, this is it. Message us to place your order!`,
+`Good things are on the menu today. Come hungry, leave happy. 😋`,
+`Weekend plans? We have a tasty idea. Visit us or send a message to know today’s specials.`,
+`The best conversations often happen around good food. Tag the person you’d bring along.`,
+`A little peek at what’s cooking today. Which item should we feature next?`,
+`Your favourite comfort flavours, made fresh and ready to enjoy. We can’t wait to serve you.`,
+`From our kitchen to your table, every order means a lot to our small business. Thank you!`,
+`Need a midweek pick-me-up? Let something delicious be the highlight of your day.`,
+`Gather your people, pick your favourites, and let us take care of the food.`,
+`Cravings called — we answered. Send us a message for the menu and ordering details.`,
+`A fresh batch, a happy kitchen, and lots of love in every order. That’s today’s mood.`,
+`Save this for your next café stop. We’d love to see you soon! ☕`,
+`Little bites, big smiles. What’s your must-have when you visit us?`,
+`Your lunch break deserves something lovely. Stop by and make it a tasty one.`,
+`Made for sharing… unless you decide not to. We won’t judge. 😉`,
+`Thank you for choosing local and supporting our team. Every visit keeps us going.`,
+`A table, your favourite people, and something delicious — sounds like a good plan to us.`,
+`Today’s special is ready for its close-up. Ask us what’s available before it’s gone.`,
+`Order ahead, pick up, and enjoy. Message us and we’ll help make it easy.`,
+`Good food brings people together. Thanks for letting us be part of your moments. ❤️`,
+`Fresh flavours and good company — two of our favourite ingredients. Who’s joining you?`,
+`A little something delicious can make any day better. Check out what’s available today.`,
+`We’re prepping your favourites with care. Message us early to place your order.`,
+`Every plate has a story, and we’re glad you’re part of ours. Thanks for stopping by.`,
+`Make room for one more bite. Your next tasty visit is waiting!`
+],
+fashion: [
+`A new favourite might be waiting for you. Find the piece that feels like your kind of style.`,
+`Easy to wear, lovely to style, and ready for your everyday plans. Which look is your pick?`,
+`Your wardrobe called — it’s ready for something fresh. Explore our latest arrivals.`,
+`Style is personal. Choose the pieces that make you feel most like yourself. 🤍`,
+`A little outfit inspiration for your next plan. Save this look for later!`,
+`New pieces, fresh possibilities. Message us for sizes, colours, and availability.`,
+`The details make the outfit. Take a closer look at what just arrived.`,
+`From everyday plans to special moments, find a look that feels just right.`,
+`Consider this your sign to refresh your favourite outfit rotation.`,
+`One piece, so many ways to style it. How would you wear this?`,
+`Your next outfit moment starts here. Browse the collection and pick your favourite.`,
+`Comfort meets confidence in pieces made to fit your everyday.`,
+`A fresh drop for your personal style story. Which item caught your eye first?`,
+`Good style doesn’t need to be complicated. Start with a piece you truly love.`,
+`A little something for your next occasion — or simply because you feel like it.`,
+`We’ve been waiting to show you this one. Meet a new favourite from our collection.`,
+`Your style, your rules. Mix it, match it, and make it yours.`,
+`The perfect finishing touch can change everything. Explore the latest accessories.`,
+`A closet refresh can start with one great find. What are you shopping for today?`,
+`New season, new combinations, same you. Let’s find your next go-to look.`,
+`A closer look at the fit, feel, and little details. Send us a message with your questions.`,
+`Your kind of everyday style, picked with care. Thanks for shopping with our boutique.`,
+`Which colour would you choose? Tell us below — we love hearing your style opinions.`,
+`A lovely find deserves a place in your wardrobe. Check availability before ordering.`,
+`Thank you for every order, tag, share, and kind word. You keep our little boutique moving. 💫`,
+`A piece you’ll reach for again and again. Find your new everyday favourite with us.`,
+`Wear what makes you feel good. That’s always the best look.`,
+`A little inspiration for your next look, picked with care for your wardrobe.`,
+`Love this style? Send us a message and we’ll help you check the details.`,
+`Thanks for making our boutique part of your style story. We appreciate every visit.`
+],
+general: [
+`Small business, big heart. Thank you for being part of our journey. 💜`,
+`Thoughtfully made and shared with care. Discover what we’ve been working on.`,
+`A little update from our team: something lovely is ready for you. Take a look!`,
+`Your support helps our small business grow, one order and one recommendation at a time.`,
+`Looking for something useful and thoughtfully chosen? Explore our latest collection.`,
+`We’re happy you’re here. Tell us what you’re looking for and we’ll help you find it.`,
+`A fresh week brings fresh ideas. Here’s what we’re excited to share with you.`,
+`Made for real people and everyday moments. Take a look and tell us what you think.`,
+`A little thank-you for choosing to shop small. Your support means more than you know.`,
+`Have a question before ordering? Send us a message — we’re always glad to help.`,
+`New here? Welcome! Follow along for updates, helpful tips, and a closer look at what we do.`,
+`We put care into the details so you can enjoy the little things. Explore more today.`,
+`Your feedback helps us do better. If you’ve tried us, we’d love to hear from you.`,
+`A good day to support a local business — and we’d be grateful if you chose ours.`,
+`Something new is on the way. Keep an eye here so you don’t miss the update!`,
+`Behind every small business is a lot of care, hard work, and people like you. Thank you.`,
+`Need help choosing? Tell us what you have in mind and we’ll point you in the right direction.`,
+`A simple way to make someone’s day: share a business you love. Thanks for sharing ours.`,
+`We’re growing one happy customer at a time. Thanks for being part of the story.`,
+`Your next favourite could be closer than you think. Explore our page and say hello.`,
+`A little reminder that every order, message, and recommendation makes a difference.`,
+`We love seeing how you use and enjoy what we create. Tag us so we can celebrate with you!`,
+`Have a special request? Reach out and let’s see how we can help.`,
+`Good things take care and time. We’re proud to share a little more of our work with you.`,
+`Thank you for choosing us today. We hope to welcome you back soon! ✨`,
+`We’re a small team with a big appreciation for every customer. Thanks for choosing us.`,
+`Have an idea or a question? We’d love to hear from you — send us a quick message.`,
+`Every share helps someone discover a small business. Thank you for spreading the word.`,
+`We’re always working on ways to make your experience better. Your feedback helps us grow.`,
+`A heartfelt thank-you for being here, supporting our work, and cheering us on.`
+]};
+function showCaptionVault(){
+ const category=$('captionCategory').value;
+ const captions=captionVault[category]||[];
+ $('captionCount').textContent=`${captions.length} captions in this collection.`;
+ $('captionVaultGrid').innerHTML=captions.map((caption,i)=>`<article class="premium-card"><h3>Caption ${i+1}</h3><div class="premium-sample">${caption}</div><button class="secondary" type="button" onclick="copyVaultCaption(${i})">Copy caption</button></article>`).join('');
+}
+async function copyVaultCaption(i){
+ const category=$('captionCategory').value;
+ const value=captionVault[category][i];
+ try{await navigator.clipboard.writeText(value);alert('Caption copied!');}
+ catch(e){alert('Copy is unavailable here. Please select and copy the caption.');}
+}
+
+showPremiumPack();
+showCaptionVault();
+$('year').textContent=new Date().getFullYear();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script> 
+
+  
+<section id="shop-smart" style="padding:40px 20px;text-align:center;background:#fff8f5;">
+  <p style="font-size:13px;color:#777;text-align:center;">
+As an Amazon Associate I earn from qualifying purchases.
+</p>
+  <h2 style="font-size:30px;color:#222;">🛍️ PocketBoost Shop Smart</h2>
+  <p>Discover exciting finds for your everyday life!</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;max-width:850px;margin:30px auto;">
+
+    <div style="padding:25px;background:#fff0f3;border-radius:16px;">
+      <div style="font-size:38px;">💄</div>
+      <h3>Beauty Finds</h3>
+      <p>Beauty and skincare discoveries.</p>
+    </div>
+
+    <div style="padding:25px;background:#f0f4ff;border-radius:16px;">
+      <div style="font-size:38px;">👗</div>
+      <h3>Fashion Finds</h3>
+      <p>Style and everyday accessories.</p>
+    </div>
+
+    <div style="padding:25px;background:#f1fff2;border-radius:16px;">
+      <div style="font-size:38px;">🏡</div>
+      <h3>Home Essentials</h3>
+      <p>Useful finds for your home.</p>
+    </div>
+
+    <div style="padding:25px;background:#fff7e8;border-radius:16px;">
+      <div style="font-size:38px;">🎧</div>
+      <h3>Tech Finds</h3>
+      <p>Gadgets and smart accessories.</p>
+    </div>
+
+  </div>
+
+  <p style="color:#777;font-size:13px;">
+    Discover useful product recommendations curated by PocketBoost.
+  </p> 
+
+  
+<div id="beauty-finds" style="padding:30px 10px;max-width:1000px;margin:auto;">
+  <h2 style="text-align:center;color:#29202b;">💄 Beauty Finds</h2>
+  <p style="text-align:center;color:#777;">Discover your next beauty favourites.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:25px;">
+    <div style="background:#fff;border:1px solid #f1dfe7;border-radius:16px;padding:20px;text-align:center;">
+      <div style="font-size:55px;">🧴</div>
+      <h3>Skincare Essentials</h3>
+      <p>Discover Dot &amp; Key Strawberry Tinted Sunscreen and everyday skincare favourites.</p>
+      <a href="https://www.amazon.in/dp/B0CX1W81RM?tag=pocketboostfi-21" target="_blank" rel="nofollow sponsored noopener" style="display:inline-block;background:#8b4265;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;">Shop Now ☀️</a>
+    </div>
+    <div style="background:#fff;border:1px solid #f1dfe7;border-radius:16px;padding:20px;text-align:center;">
+      <div style="font-size:55px;">💋</div>
+      <h3>Makeup Must-Haves</h3>
+      <p>Discover Maybelline New York lipstick and beautiful shades for your everyday makeup look.</p>
+      <a href="https://www.amazon.in/dp/B0FPX9F6FR?tag=pocketboostfi-21" target="_blank" rel="nofollow sponsored noopener" style="display:inline-block;background:#8b4265;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;">Shop Now 💄</a>
+    </div>
+    <div style="background:#fff;border:1px solid #f1dfe7;border-radius:16px;padding:20px;text-align:center;">
+      <div style="font-size:55px;">🪮</div>
+      <h3>Haircare Finds</h3>
+      <p>Explore hair serums, brushes and styling essentials.</p>
+      <a href="https://www.amazon.in/dp/B0DSLP1VCM?tag=pocketboostfi-21" target="_blank" rel="nofollow sponsored noopener" style="display:inline-block;background:#8b4265;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;">Shop Now 🪮</a>
+    </div>
+    <div style="background:#fff;border:1px solid #f1dfe7;border-radius:16px;padding:20px;text-align:center;">
+      <div style="font-size:55px;">🧖‍♀️</div>
+      <h3>Beauty Tools</h3>
+      <p>Discover useful beauty accessories and tools.</p>
+      <a href="https://www.amazon.in/dp/B07W11P8P9?tag=pocketboostfi-21" target="_blank" rel="nofollow sponsored noopener" style="display:inline-block;background:#8b4265;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;">Shop Now ✨</a>
+    </div>
+  </div>
+</div>
+
+<div id="fashion-finds" style="padding:30px 10px;max-width:1000px;margin:auto;">
+  <h2 style="text-align:center;color:#29202b;">👗 Fashion Finds</h2>
+  <p style="text-align:center;color:#777;">Discover styles for every day and every occasion.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:25px;">
+
+    <div style="background:#fff;border:1px solid #f1dfe7;border-radius:16px;padding:20px;text-align:center;">
+      <div style="font-size:55px;">👚</div>
+      <h3>Clothing & Everyday Wear</h3>
+      <p>Explore stylish everyday outfits and wardrobe essentials.</p>
+      <span style="display:inline-block;background:#f8e7ef;color:#8b4265;padding:10px 18px;border-radius:20px;">Coming Soon</span>
+    </div>
+
+    <div style="background:#fff;border:1px solid #f1dfe7;border-radius:16px;padding:20px;text-align:center;">
+      <div style="font-size:55px;">👜</div>
+<h3>Bags & Accessories</h3>
+<p>Discover handbags, wallets and stylish accessories.</p>
+<a href="https://www.amazon.in/dp/B08HWFWGNW?tag=pocketboostfi-21"
+target="_blank"
+rel="nofollow sponsored noopener"
+style="display:inline-block;background:#8b4265;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;">
+Shop Now 👜
+</a>
+</div>
+
+    <div style="background:#fff;border:1px solid #f1dfe7;border-radius:16px;padding:20px;text-align:center;">
+      <div style="font-size:55px;">👟</div>
+<h3>Shoes & Footwear</h3>
+<p>Find footwear for casual days and special occasions.</p>
+<a href="https://www.amazon.in/dp/B0FKH917ZY?tag=pocketboostfi-21"
+target="_blank"
+rel="nofollow sponsored noopener"
+style="display:inline-block;background:#8b4265;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;">
+Shop Now 👟
+</a>
+</div>
+
+    <div style="background:#fff;border:1px solid #f1dfe7;border-radius:16px;padding:20px;text-align:center;">
+      <div style="font-size:55px;">💍</div>
+<h3>Jewellery & Watches</h3>
+<p>Explore beautiful jewellery and everyday accessories.</p>
+<a href="https://www.amazon.in/dp/B0H4C463RY?tag=pocketboostfi-21"
+target="_blank"
+rel="nofollow sponsored noopener"
+style="display:inline-block;background:#8b4265;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;">
+Shop Now 💍
+</a>
+</div>
+
+  </div>
+</div> 
+
+<div id="home-essentials" style="padding:30px 10px;max-width:1000px;margin:auto;">
+  <h2 style="text-align:center;color:#29202b;">🏡 Home Essentials</h2>
+  <p style="text-align:center;color:#777;">Little finds to make your home feel special.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:25px;">
+
+    <div style="background:#fff;border:1px solid #f1dfe7;border-radius:16px;padding:20px;text-align:center;">
+      <div style="font-size:55px;">🛋️</div>
+<h3>Home Decor</h3>
+<p>Discover beautiful pieces to brighten your living space.</p>
+<a href="https://www.amazon.in/dp/B0HNVY2SQ7?tag=pocketboostfi-21"
+target="_blank"
+rel="nofollow sponsored noopener"
+style="display:inline-block;background:#8b4265;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;">
+Shop Now 🏡
+</a>
+</div>
+
+    <div style="background:#fff;border:1px solid #f1dfe7;border-radius:16px;padding:20px;text-align:center;">
+      <div style="font-size:55px;">🍳</div>
+<h3>Kitchen Essentials</h3>
+<p>Explore handy kitchen tools and everyday must-haves.</p>
+<a href="https://www.amazon.in/dp/B07TKKJVRP?tag=pocketboostfi-21"
+target="_blank"
+rel="nofollow sponsored noopener"
+style="display:inline-block;background:#8b4265;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;">
+Shop Now 🍽️
+</a>
+</div>
+
+    <div style="background:#fff;border:1px solid #f1dfe7;border-radius:16px;padding:20px;text-align:center;">
+      <div style="font-size:55px;">🧺</div>
+<h3>Cleaning & Organisation</h3>
+<p>Find clever ways to keep your home neat and organised.</p>
+<a href="https://www.amazon.in/dp/B0H6FCVV1M?tag=pocketboostfi-21"
+target="_blank"
+rel="nofollow sponsored noopener"
+style="display:inline-block;background:#8b4265;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;">
+Shop Now 🧺
+</a>
+</div>
+
+<div style="background:#fff;border:1px solid #f1dfe7;border-radius:16px;padding:20px;text-align:center;">
+<div style="font-size:55px;">🕯️</div>
+<h3>Candles & Fragrance</h3>
+<p>Discover cosy candles and lovely home fragrances.</p>      
+<a href="https://www.amazon.in/dp/B0FF4V6YHR?tag=pocketboostfi-21"
+target="_blank"
+rel="nofollow sponsored noopener"
+style="display:inline-block;background:#8b4265;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;">
+Shop Now 🕯️
+</a>
+</div>
+
+  </div>
+</div> 
+
+
+<div id="tech-finds" style="padding:30px 10px;max-width:1000px;margin:auto;">
+  <h2 style="text-align:center;color:#29202b;">🎧 Tech Finds</h2>
+  <p style="text-align:center;color:#777;">Discover clever gadgets and everyday tech essentials.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:25px;">
+
+    <div style="background:#fff;border:1px solid #f1dfe7;border-radius:16px;padding:20px;text-align:center;">
+      <div style="font-size:55px;">📱</div>
+<h3>Mobile Accessories</h3>
+<p>Explore phone cases, chargers and useful accessories.</p>      
+<a href="https://www.amazon.in/dp/B0DSG5WSKT?tag=pocketboostfi-21"
+target="_blank"
+rel="nofollow sponsored noopener"
+style="display:inline-block;background:#8b4265;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;">
+Shop Now 🎧
+</a>
+</div>
+
+    <div style="background:#fff;border:1px solid #f1dfe7;border-radius:16px;padding:20px;text-align:center;">
+      <div style="font-size:55px;">🎧</div>
+<h3>Earphones & Audio</h3>
+<p>Discover earbuds, headphones and audio essentials.</p>      
+<a href="https://www.amazon.in/dp/B0GXWKT5TZ?tag=pocketboostfi-21"
+target="_blank"
+rel="nofollow sponsored noopener"
+style="display:inline-block;background:#8b4265;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;">
+Shop Now 🎧
+</a>
+</div>
+
+    <div style="background:#fff;border:1px solid #f1dfe7;border-radius:16px;padding:20px;text-align:center;">
+      <div style="font-size:55px;">⌚</div>
+<h3>Smartwatches</h3>
+<p>Explore smartwatches and wearable tech accessories.</p>
+<a href="https://www.amazon.in/dp/B0GYYZ27F3?tag=pocketboostfi-21"
+target="_blank"
+rel="nofollow sponsored noopener"
+style="display:inline-block;background:#8b4265;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;">
+Shop Now ⌚
+</a>
+</div>
+
+    <div style="background:#fff;border:1px solid #f1dfe7;border-radius:16px;padding:20px;text-align:center;">
+      <div style="font-size:55px;">💻</div>
+<h3>Laptop & Desk Essentials</h3>
+<p>Find handy gadgets for your workspace and productivity.</p>      
+<a href="https://www.amazon.in/dp/B0DR2VV5W2?tag=pocketboostfi-21"
+target="_blank"
+rel="nofollow sponsored noopener"
+style="display:inline-block;background:#8b4265;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;">
+Shop Now 💡
+</a>
+</div>
+
+  </div>
+</div>
+  
+</section>
+
+<script>
+async function pocketBoostSignUp() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const message = document.getElementById("authMessage");
+
+  if (!email || !password) {
+    message.textContent = "Please enter your email and password.";
+    return;
+  }
+  if (password.length < 6) {
+    message.textContent = "Please use a password with at least 6 characters.";
+    return;
+  }
+
+  message.textContent = "Creating your account...";
+  try {
+    const { error } = await window.pocketBoostSupabase.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: "https://shonalibaske-maker.github.io/Pocketboost/"
+      }
+    });
+    message.textContent = error
+      ? error.message
+      : "Account created! Check your email to confirm your account.";
+  } catch (error) {
+    message.textContent = error.message || "We couldn't create your account. Please try again.";
+  }
+}
+
+async function pocketBoostSignIn() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const message = document.getElementById("authMessage");
+
+  if (!email || !password) {
+    message.textContent = "Please enter your email and password.";
+    return;
+  }
+
+  message.textContent = "Signing in...";
+  try {
+    const { error } = await window.pocketBoostSupabase.auth.signInWithPassword({ email, password });
+    message.textContent = error ? error.message : "You're signed in! 💜";
+  } catch (error) {
+    message.textContent = error.message || "We couldn't sign you in. Please try again.";
+  }
+}
+
+async function pocketBoostResetPassword() {
+  const email = document.getElementById("authEmail").value.trim();
+  const message = document.getElementById("authMessage");
+  if (!email) {
+    message.textContent = "Please enter your email address first.";
+    return;
+  }
+
+  message.textContent = "Sending password reset email...";
+  try {
+    const { error } = await window.pocketBoostSupabase.auth.resetPasswordForEmail(email, {
+      redirectTo: "https://shonalibaske-maker.github.io/Pocketboost/"
+    });
+    message.textContent = error
+      ? error.message
+      : "Password reset email requested. Check your inbox and spam folder.";
+  } catch (error) {
+    message.textContent = error.message || "We couldn't request a reset email. Please try again.";
+  }
+}
+
+async function pocketBoostUpdatePassword() {
+  const password = document.getElementById("authPassword").value;
+  const message = document.getElementById("authMessage");
+  if (!password || password.length < 6) {
+    message.textContent = "Please enter a password with at least 6 characters.";
+    return;
+  }
+
+  message.textContent = "Updating your password...";
+  try {
+    const { error } = await window.pocketBoostSupabase.auth.updateUser({ password });
+    message.textContent = error
+      ? error.message
+      : "Password updated successfully! You can now sign in. 💜";
+  } catch (error) {
+    message.textContent = error.message || "We couldn't update your password. Please try again.";
+  }
+}
+
+window.pocketBoostSupabase.auth.onAuthStateChange((event) => {
+  const message = document.getElementById("authMessage");
+  if (!message) return;
+  if (event === "PASSWORD_RECOVERY") {
+    message.textContent = "Recovery link verified! Enter your new password and click Save New Password. 💜";
+  } else if (event === "SIGNED_IN") {
+    message.textContent = "Your email is verified and you're signed in! 💜";
+  }
+});
+
+async function pocketBoostSubscribe() {
+  const message = document.getElementById("authMessage");
+  const { data: sessionData, error: sessionError } = await window.pocketBoostSupabase.auth.getSession();
+  const session = sessionData?.session;
+
+  if (sessionError || !session) {
+    message.textContent = "Please sign in before subscribing.";
+    return;
+  }
+
+  message.textContent = "Preparing your secure checkout...";
+  try {
+    const response = await fetch(
+      "https://wtnhlxhxivqhpqeuwscn.supabase.co/functions/v1/create-subscription",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": "sb_publishable_BGDQXghIdfIu_fjwVmSxaA_Ny9l_vww",
+          "Authorization": "Bearer " + session.access_token
+        },
+        body: JSON.stringify({})
+      }
+    );
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.details || result.error || "Checkout failed.");
+    if (!result.checkout_url) throw new Error("Checkout link was not returned.");
+    window.location.href = result.checkout_url;
+  } catch (error) {
+    message.textContent = error.message || "Checkout could not be prepared. Please try again.";
+  }
+}
+</script>
+</body>
+</html>
